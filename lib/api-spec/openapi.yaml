@@ -531,3 +531,153 @@ components:
             type: string
       required:
         - items
+
+    IndustryPartner:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [software_developer, hardware_developer, startup]
+        companyOrOrg:
+          type: string
+        designation:
+          type: string
+          nullable: true
+        description:
+          type: string
+        technologies:
+          type: string
+        website:
+          type: string
+          nullable: true
+        linkedinUrl:
+          type: string
+          nullable: true
+        openToMentor:
+          type: boolean
+        openToHire:
+          type: boolean
+        location:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - email
+        - type
+        - companyOrOrg
+        - description
+        - technologies
+        - openToMentor
+        - openToHire
+        - createdAt
+
+    RegisterPartnerRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [software_developer, hardware_developer, startup]
+        companyOrOrg:
+          type: string
+        designation:
+          type: string
+          nullable: true
+        description:
+          type: string
+        technologies:
+          type: string
+        website:
+          type: string
+          nullable: true
+        linkedinUrl:
+          type: string
+          nullable: true
+        openToMentor:
+          type: boolean
+        openToHire:
+          type: boolean
+        location:
+          type: string
+          nullable: true
+      required:
+        - name
+        - email
+        - type
+        - companyOrOrg
+        - description
+        - technologies
+
+    ContactPartnerRequest:
+      type: object
+      properties:
+        senderName:
+          type: string
+        senderEmail:
+          type: string
+        senderPhone:
+          type: string
+          nullable: true
+        message:
+          type: string
+      required:
+        - senderName
+        - senderEmail
+        - message
+
+    ContactMessageResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        partnerId:
+          type: integer
+        senderName:
+          type: string
+        senderEmail:
+          type: string
+        senderPhone:
+          type: string
+          nullable: true
+        message:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - partnerId
+        - senderName
+        - senderEmail
+        - message
+        - createdAt
+
+    PartnerListResponse:
+      type: object
+      properties:
+        partners:
+          type: array
+          items:
+            $ref: "#/components/schemas/IndustryPartner"
+        total:
+          type: integer
+      required:
+        - partners
+        - total
