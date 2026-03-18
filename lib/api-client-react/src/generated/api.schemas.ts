@@ -135,6 +135,80 @@ export interface StringListResponse {
   items: string[];
 }
 
+export type IndustryPartnerType =
+  (typeof IndustryPartnerType)[keyof typeof IndustryPartnerType];
+
+export const IndustryPartnerType = {
+  software_developer: "software_developer",
+  hardware_developer: "hardware_developer",
+  startup: "startup",
+} as const;
+
+export interface IndustryPartner {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  type: IndustryPartnerType;
+  companyOrOrg: string;
+  designation?: string | null;
+  description: string;
+  technologies: string;
+  website?: string | null;
+  linkedinUrl?: string | null;
+  openToMentor: boolean;
+  openToHire: boolean;
+  location?: string | null;
+  createdAt: string;
+}
+
+export type RegisterPartnerRequestType =
+  (typeof RegisterPartnerRequestType)[keyof typeof RegisterPartnerRequestType];
+
+export const RegisterPartnerRequestType = {
+  software_developer: "software_developer",
+  hardware_developer: "hardware_developer",
+  startup: "startup",
+} as const;
+
+export interface RegisterPartnerRequest {
+  name: string;
+  email: string;
+  phone?: string | null;
+  type: RegisterPartnerRequestType;
+  companyOrOrg: string;
+  designation?: string | null;
+  description: string;
+  technologies: string;
+  website?: string | null;
+  linkedinUrl?: string | null;
+  openToMentor?: boolean;
+  openToHire?: boolean;
+  location?: string | null;
+}
+
+export interface ContactPartnerRequest {
+  senderName: string;
+  senderEmail: string;
+  senderPhone?: string | null;
+  message: string;
+}
+
+export interface ContactMessageResponse {
+  id: number;
+  partnerId: number;
+  senderName: string;
+  senderEmail: string;
+  senderPhone?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface PartnerListResponse {
+  partners: IndustryPartner[];
+  total: number;
+}
+
 export type GetMyProfileParams = {
   alumniId: number;
 };
@@ -156,4 +230,20 @@ export const ListAlumniStatus = {
   placed: "placed",
   studying: "studying",
   other: "other",
+} as const;
+
+export type ListPartnersParams = {
+  type?: ListPartnersType;
+  search?: string;
+  openToMentor?: string;
+  openToHire?: string;
+};
+
+export type ListPartnersType =
+  (typeof ListPartnersType)[keyof typeof ListPartnersType];
+
+export const ListPartnersType = {
+  software_developer: "software_developer",
+  hardware_developer: "hardware_developer",
+  startup: "startup",
 } as const;

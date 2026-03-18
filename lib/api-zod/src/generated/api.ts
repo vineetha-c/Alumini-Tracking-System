@@ -239,3 +239,96 @@ export const GetBatchesResponse = zod.object({
 export const GetAllSkillsResponse = zod.object({
   items: zod.array(zod.string()),
 });
+
+/**
+ * @summary List all industry partners
+ */
+export const ListPartnersQueryParams = zod.object({
+  type: zod
+    .enum(["software_developer", "hardware_developer", "startup"])
+    .optional(),
+  search: zod.coerce.string().optional(),
+  openToMentor: zod.coerce.string().optional(),
+  openToHire: zod.coerce.string().optional(),
+});
+
+export const ListPartnersResponse = zod.object({
+  partners: zod.array(
+    zod.object({
+      id: zod.number(),
+      name: zod.string(),
+      email: zod.string(),
+      phone: zod.string().nullish(),
+      type: zod.enum(["software_developer", "hardware_developer", "startup"]),
+      companyOrOrg: zod.string(),
+      designation: zod.string().nullish(),
+      description: zod.string(),
+      technologies: zod.string(),
+      website: zod.string().nullish(),
+      linkedinUrl: zod.string().nullish(),
+      openToMentor: zod.boolean(),
+      openToHire: zod.boolean(),
+      location: zod.string().nullish(),
+      createdAt: zod.string(),
+    }),
+  ),
+  total: zod.number(),
+});
+
+/**
+ * @summary Register as an industry partner
+ */
+export const RegisterPartnerBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().nullish(),
+  type: zod.enum(["software_developer", "hardware_developer", "startup"]),
+  companyOrOrg: zod.string(),
+  designation: zod.string().nullish(),
+  description: zod.string(),
+  technologies: zod.string(),
+  website: zod.string().nullish(),
+  linkedinUrl: zod.string().nullish(),
+  openToMentor: zod.boolean().optional(),
+  openToHire: zod.boolean().optional(),
+  location: zod.string().nullish(),
+});
+
+/**
+ * @summary Get partner by ID
+ */
+export const GetPartnerByIdParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetPartnerByIdResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  phone: zod.string().nullish(),
+  type: zod.enum(["software_developer", "hardware_developer", "startup"]),
+  companyOrOrg: zod.string(),
+  designation: zod.string().nullish(),
+  description: zod.string(),
+  technologies: zod.string(),
+  website: zod.string().nullish(),
+  linkedinUrl: zod.string().nullish(),
+  openToMentor: zod.boolean(),
+  openToHire: zod.boolean(),
+  location: zod.string().nullish(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Send a message to an industry partner
+ */
+export const ContactPartnerParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ContactPartnerBody = zod.object({
+  senderName: zod.string(),
+  senderEmail: zod.string(),
+  senderPhone: zod.string().nullish(),
+  message: zod.string(),
+});

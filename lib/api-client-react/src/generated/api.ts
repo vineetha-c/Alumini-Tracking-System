@@ -19,13 +19,19 @@ import type {
 import type {
   Alumni,
   AlumniListResponse,
+  ContactMessageResponse,
+  ContactPartnerRequest,
   ErrorResponse,
   GetMyProfileParams,
   HealthStatus,
+  IndustryPartner,
   ListAlumniParams,
+  ListPartnersParams,
   LoginRequest,
   LoginResponse,
+  PartnerListResponse,
   RegisterAlumniRequest,
+  RegisterPartnerRequest,
   StatsResponse,
   StringListResponse,
   UpdateAlumniRequest,
@@ -1026,3 +1032,357 @@ export function useGetAllSkills<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary List all industry partners
+ */
+export const getListPartnersUrl = (params?: ListPartnersParams) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? "null" : value.toString());
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `/api/partners?${stringifiedParams}`
+    : `/api/partners`;
+};
+
+export const listPartners = async (
+  params?: ListPartnersParams,
+  options?: RequestInit,
+): Promise<PartnerListResponse> => {
+  return customFetch<PartnerListResponse>(getListPartnersUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListPartnersQueryKey = (params?: ListPartnersParams) => {
+  return [`/api/partners`, ...(params ? [params] : [])] as const;
+};
+
+export const getListPartnersQueryOptions = <
+  TData = Awaited<ReturnType<typeof listPartners>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: ListPartnersParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listPartners>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListPartnersQueryKey(params);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listPartners>>> = ({
+    signal,
+  }) => listPartners(params, { signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listPartners>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListPartnersQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listPartners>>
+>;
+export type ListPartnersQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List all industry partners
+ */
+
+export function useListPartners<
+  TData = Awaited<ReturnType<typeof listPartners>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: ListPartnersParams,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof listPartners>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListPartnersQueryOptions(params, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Register as an industry partner
+ */
+export const getRegisterPartnerUrl = () => {
+  return `/api/partners/register`;
+};
+
+export const registerPartner = async (
+  registerPartnerRequest: RegisterPartnerRequest,
+  options?: RequestInit,
+): Promise<IndustryPartner> => {
+  return customFetch<IndustryPartner>(getRegisterPartnerUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(registerPartnerRequest),
+  });
+};
+
+export const getRegisterPartnerMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof registerPartner>>,
+    TError,
+    { data: BodyType<RegisterPartnerRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof registerPartner>>,
+  TError,
+  { data: BodyType<RegisterPartnerRequest> },
+  TContext
+> => {
+  const mutationKey = ["registerPartner"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof registerPartner>>,
+    { data: BodyType<RegisterPartnerRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return registerPartner(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type RegisterPartnerMutationResult = NonNullable<
+  Awaited<ReturnType<typeof registerPartner>>
+>;
+export type RegisterPartnerMutationBody = BodyType<RegisterPartnerRequest>;
+export type RegisterPartnerMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Register as an industry partner
+ */
+export const useRegisterPartner = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof registerPartner>>,
+    TError,
+    { data: BodyType<RegisterPartnerRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof registerPartner>>,
+  TError,
+  { data: BodyType<RegisterPartnerRequest> },
+  TContext
+> => {
+  return useMutation(getRegisterPartnerMutationOptions(options));
+};
+
+/**
+ * @summary Get partner by ID
+ */
+export const getGetPartnerByIdUrl = (id: number) => {
+  return `/api/partners/${id}`;
+};
+
+export const getPartnerById = async (
+  id: number,
+  options?: RequestInit,
+): Promise<IndustryPartner> => {
+  return customFetch<IndustryPartner>(getGetPartnerByIdUrl(id), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetPartnerByIdQueryKey = (id: number) => {
+  return [`/api/partners/${id}`] as const;
+};
+
+export const getGetPartnerByIdQueryOptions = <
+  TData = Awaited<ReturnType<typeof getPartnerById>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getPartnerById>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetPartnerByIdQueryKey(id);
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getPartnerById>>> = ({
+    signal,
+  }) => getPartnerById(id, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!id,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getPartnerById>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetPartnerByIdQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getPartnerById>>
+>;
+export type GetPartnerByIdQueryError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Get partner by ID
+ */
+
+export function useGetPartnerById<
+  TData = Awaited<ReturnType<typeof getPartnerById>>,
+  TError = ErrorType<ErrorResponse>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getPartnerById>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetPartnerByIdQueryOptions(id, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Send a message to an industry partner
+ */
+export const getContactPartnerUrl = (id: number) => {
+  return `/api/partners/${id}/contact`;
+};
+
+export const contactPartner = async (
+  id: number,
+  contactPartnerRequest: ContactPartnerRequest,
+  options?: RequestInit,
+): Promise<ContactMessageResponse> => {
+  return customFetch<ContactMessageResponse>(getContactPartnerUrl(id), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(contactPartnerRequest),
+  });
+};
+
+export const getContactPartnerMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof contactPartner>>,
+    TError,
+    { id: number; data: BodyType<ContactPartnerRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof contactPartner>>,
+  TError,
+  { id: number; data: BodyType<ContactPartnerRequest> },
+  TContext
+> => {
+  const mutationKey = ["contactPartner"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof contactPartner>>,
+    { id: number; data: BodyType<ContactPartnerRequest> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return contactPartner(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ContactPartnerMutationResult = NonNullable<
+  Awaited<ReturnType<typeof contactPartner>>
+>;
+export type ContactPartnerMutationBody = BodyType<ContactPartnerRequest>;
+export type ContactPartnerMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Send a message to an industry partner
+ */
+export const useContactPartner = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof contactPartner>>,
+    TError,
+    { id: number; data: BodyType<ContactPartnerRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof contactPartner>>,
+  TError,
+  { id: number; data: BodyType<ContactPartnerRequest> },
+  TContext
+> => {
+  return useMutation(getContactPartnerMutationOptions(options));
+};

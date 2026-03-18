@@ -10,6 +10,7 @@ import Login from "@/pages/login";
 import Register from "@/pages/register";
 import AlumniDashboard from "@/pages/alumni-dashboard";
 import AdminDashboard from "@/pages/admin-dashboard";
+import ConnectPage from "@/pages/connect";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -44,6 +45,7 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/login" component={Login} />
         <Route path="/register" component={Register} />
+        <Route path="/connect" component={ConnectPage} />
         
         <Route path="/alumni">
           {() => <ProtectedRoute component={AlumniDashboard} allowedRole="alumni" />}
