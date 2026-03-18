@@ -1,0 +1,14 @@
+packages:
+  "recharts": "For admin dashboard charts and analytics"
+  "framer-motion": "For page transitions and smooth UI animations"
+  "react-hook-form": "For robust and performant form handling"
+  "@hookform/resolvers": "For Zod schema validation in forms"
+  "lucide-react": "For beautiful consistent icons across the UI"
+  "date-fns": "For formatting dates"
+images:
+  - path: "artifacts/alumni-tracker/public/images/hero-campus.png"
+    description: "Abstract modern university campus architecture with glass and steel, deep navy and subtle gold lighting, professional corporate educational style"
+    aspect_ratio: "16:9"
+notes:
+  - "Authentication persists user session via localStorage 'alumniUser' key."
+  - "API uses query parameters and body payloads for identifying the user (e.g. alumniId) rather than JWT cookies, matching the provided OpenAPI schema."
