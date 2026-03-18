@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
-import { GraduationCap, LogOut, LayoutDashboard, UserCircle, Menu, Rocket } from "lucide-react";
+import { GraduationCap, LogOut, LayoutDashboard, UserCircle, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -35,15 +35,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 Home
-              </Link>
-              <Link
-                href="/connect"
-                className={`flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary ${
-                  location === "/connect" ? "text-primary" : "text-muted-foreground"
-                }`}
-              >
-                <Rocket className="w-3.5 h-3.5" />
-                Industry Connect
               </Link>
               
               {!user ? (
@@ -97,9 +88,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <DropdownMenuContent align="end" className="w-48">
                   <Link href="/">
                     <DropdownMenuItem className="cursor-pointer">Home</DropdownMenuItem>
-                  </Link>
-                  <Link href="/connect">
-                    <DropdownMenuItem className="cursor-pointer">Industry Connect</DropdownMenuItem>
                   </Link>
                   {!user ? (
                     <>
